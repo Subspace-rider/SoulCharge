@@ -1,15 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class MusicManager : MonoBehaviour
 {
     public static MusicManager Instance;
-    [SerializeField]public AudioSource sourceA;
-    [SerializeField]public AudioSource sourceB;
-    [SerializeField]private float fadeDuration = 1.5f;
+    //[SerializeField]public AudioSource sourceA;
+    //[SerializeField]public AudioSource sourceB;
+    //[SerializeField]private float fadeDuration = 1.5f;
 
-    private AudioSource activeSource;
-    private Coroutine fadeCoroutine;
+    //private AudioSource activeSource;
+    //private Coroutine fadeCoroutine;
     public void Awake()
     {
         if(Instance != null && Instance != this)
@@ -20,21 +21,9 @@ public class MusicManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        activeSource = sourceA;
+        //activeSource = sourceA;
     }
 
-    public void PlayMusic(AudioClip newClip)
-    {
-        if(activeSource.clip == newClip && activeSource.isPlaying) return;
-
-        if(fadeCoroutine != null)
-        {
-            StopCoroutine(fadeCoroutine);
-        }
-        //fadeCoroutine = StartCoroutine(CrossfadeRoutine(newClip));
-    }
-
-    //private IEnumerator CrossfadeRoutine(AudioClip newClip)
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -7,7 +7,6 @@ public class Manager : MonoBehaviour
     {
         NORMAL,
         EXHAUSTED,
-        MOVING,
         AIRBORNE
     }
     public PlayerState mystate;
@@ -16,6 +15,7 @@ public class Manager : MonoBehaviour
     private float moveSpeed = 8f;
     private float jumpForce = 4f;
     private Rigidbody2D playerRB;
+    //private bool isTired;
     private bool canJump = true;
     private bool canDoubleJump = false;
     private float jumpCount = 0;
@@ -37,10 +37,12 @@ public class Manager : MonoBehaviour
     {
         if(Charge <= 0)
         {
+            //isTired = true;
             mystate = PlayerState.EXHAUSTED;
         }
         else if(Charge > 0)
         {
+            //isTired = false;
             mystate = PlayerState.NORMAL;
         }
         if(grounded == false)
@@ -61,6 +63,7 @@ public class Manager : MonoBehaviour
             case PlayerState.EXHAUSTED:
                 moveSpeed = 1f;
                 jumpForce = .1f;
+                canDoubleJump = false;
                 playerSprite.color = Color.gray;
                 break;
             case PlayerState.NORMAL:
@@ -69,7 +72,7 @@ public class Manager : MonoBehaviour
                 playerSprite.color = Color.blue;
                 break;
             case PlayerState.AIRBORNE:
-                //Charge = Charge - 5;
+                //
                 break;
             
                 
@@ -84,7 +87,7 @@ public class Manager : MonoBehaviour
         else { canJump = false; }
 
 
-        if(floorCount <= 0 && jumpCount < 2)
+        if(floorCount <= 0 && jumpCount < 2 && Charge >= 5)
         {
             canDoubleJump = true;
         }
@@ -99,6 +102,7 @@ public class Manager : MonoBehaviour
                 {
                     Charge = Charge - 5;
                 }
+                
                 Jump(moveSpeed);
                 //jumpSound.PlaySoundEffect1();
                 //playeraudio.Play();
