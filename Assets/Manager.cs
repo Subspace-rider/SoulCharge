@@ -7,7 +7,6 @@ public class Manager : MonoBehaviour
     {
         NORMAL,
         EXHAUSTED,
-        MOVING,
         AIRBORNE
     }
     public PlayerState mystate;
@@ -61,6 +60,7 @@ public class Manager : MonoBehaviour
             case PlayerState.EXHAUSTED:
                 moveSpeed = 1f;
                 jumpForce = .1f;
+                canDoubleJump = false;
                 playerSprite.color = Color.gray;
                 break;
             case PlayerState.NORMAL:

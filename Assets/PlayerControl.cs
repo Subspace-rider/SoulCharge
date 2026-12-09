@@ -1,27 +1,31 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class PlayerControl : MonoBehaviour
 {
     public enum PlayerState
     {
+        NORMAL,
         EXHAUSTED,
-        MOVING,
         AIRBORNE
     }
     public PlayerState mystate;
+    public bool grounded = true;
     #region private variables
     private float moveSpeed = 8f;
-    private float jumpForce = 5f;
+    private float jumpForce = 4f;
     private Rigidbody2D playerRB;
+    private Vector2 moveInput;
     private bool canJump = true;
     private bool canDoubleJump = false;
     private float jumpCount = 0;
     private int floorCount = 0;
     private SpriteRenderer playerSprite;
-    private KeyCode leftKey = KeyCode.A;
-    private KeyCode rightKey = KeyCode.D;
+    //private KeyCode leftKey = KeyCode.A;
+    //private KeyCode rightKey = KeyCode.D;
     #endregion
+    public float Charge = 100;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,8 +35,32 @@ public class PlayerControl : MonoBehaviour
 
     public void SwitchState()
     {
-        
+        if(Charge <= 0)
+        {
+            mystate = PlayerState.EXHAUSTED;
+        }
+        else if(Charge > 0)
+        {
+            mystate = PlayerState.NORMAL;
+        }
+        if(grounded == false)
+        {
+            //floorCount <= 0 &&
+            mystate = PlayerState.AIRBORNE;
+        }
     }
+
+    public void OnMove(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
+    void FixedUpdate()
+    {
+        #region Movement
+        playerRB.linearVelocity = moveInput * moveSpeed;
+        #endregion
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -42,9 +70,19 @@ public class PlayerControl : MonoBehaviour
         switch (mystate)
         {
             case PlayerState.EXHAUSTED:
-                moveSpeed = 4f;
-                jumpForce = 3f;
+                moveSpeed = 1f;
+                jumpForce = .1f;
+                playerSprite.color = Color.gray;
                 break;
+            case PlayerState.NORMAL:
+                moveSpeed = 8f;
+                jumpForce = 4f;
+                playerSprite.color = Color.blue;
+                break;
+            case PlayerState.AIRBORNE:
+                //Charge = Charge - 5;
+                break;
+            
         }
         #endregion
         #region jump/double jump
@@ -76,24 +114,7 @@ public class PlayerControl : MonoBehaviour
             
     }
 
-    void FixedUpdate()
-    {
-        #region Movement
-        Vector3 myInput = Vector3.zero;
-
-        if(Input.GetKey(leftKey))
-        {
-            myInput = myInput + Vector3.left;
-        }
-        if(Input.GetKey(rightKey))
-        {
-            myInput = myInput + Vector3.right;
-        }
-
-        playerRB.AddForce(myInput*moveSpeed*Time.fixedDeltaTime);
-        #endregion
-    }
-
+   
     void Jump(float jumpForce)
     { 
         Vector3 jump = new Vector3(0, jumpForce, 0);
