@@ -2263,11 +2263,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '* Note: Shooting, Sprinting, and Double jumping all consume energy
+  m_text: '* Note: Double Jump and Dash will consume energy
 
-    *Warning:
-    If you run out of energy you''ll move slower and won''t jump as high; you also
-    won''t be able to use any energy consuming abilities
+    *Warning: If you
+    run out of energy you''ll move slower and won''t jump as high; you also won''t
+    be able to use any energy consuming abilities
 
     * Stand on orange platforms
     to recover energy'
@@ -2768,14 +2768,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '* W,A,S,D to move
+  m_text: '* A and D to move
 
     * Space to jump, press space again in the air to
     double jump
 
-    * Hold shift to sprint
+    * Press right shift while in the air to dash
 
-    * Press B to Shoot'
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 748199d691f5c4ae8ae6dc103fb5bee0, type: 2}
   m_sharedMaterial: {fileID: -4926041179825544164, guid: 748199d691f5c4ae8ae6dc103fb5bee0, type: 2}

@@ -4,13 +4,7 @@ using TMPro;
 
 public class PlayerControl : MonoBehaviour
 {
-    public enum PlayerState
-    {
-        NORMAL,
-        EXHAUSTED,
-        AIRBORNE
-    }
-    public PlayerState mystate;
+    //public static PlayerControl Instance;
     public bool grounded = true;
     #region private variables
     private float moveSpeed = 8f;
@@ -26,28 +20,16 @@ public class PlayerControl : MonoBehaviour
     //private KeyCode rightKey = KeyCode.D;
     #endregion
     public float Charge = 100;
+
+    public void Awake()
+    {
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerSprite = GetComponent<SpriteRenderer>();
         playerRB = GetComponent<Rigidbody2D>();
-    }
-
-    public void SwitchState()
-    {
-        if(Charge <= 0)
-        {
-            mystate = PlayerState.EXHAUSTED;
-        }
-        else if(Charge > 0)
-        {
-            mystate = PlayerState.NORMAL;
-        }
-        if(grounded == false)
-        {
-            //floorCount <= 0 &&
-            mystate = PlayerState.AIRBORNE;
-        }
     }
 
     
@@ -61,70 +43,10 @@ public class PlayerControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        #region StateMachine
-        SwitchState();
         
-        switch (mystate)
-        {
-            case PlayerState.EXHAUSTED:
-                moveSpeed = 1f;
-                jumpForce = .1f;
-                playerSprite.color = Color.gray;
-                break;
-            case PlayerState.NORMAL:
-                moveSpeed = 8f;
-                jumpForce = 4f;
-                playerSprite.color = Color.blue;
-                break;
-            case PlayerState.AIRBORNE:
-                //Charge = Charge - 5;
-                break;
-            
-        }
-        #endregion
-        #region jump/double jump
-        
-        #endregion
             
     }
 
    
-    void Jump(float jumpForce)
-    { 
-        Vector3 jump = new Vector3(0, jumpForce, 0);
-        playerRB.AddForce(jump);
-        jumpCount += 1;
-
-    }
-
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        if(collision.gameObject.CompareTag("Floor") || collision.gameObject.CompareTag("Charger"))
-        {
-            floorCount += 1;
-            jumpCount = 0;
-        }
-        
-    }
-    void OnCollisionExit2D(Collision2D collision)
-    {
-        floorCount -= 1;
-    }
-
-    void allowJump()
-    {
-        if (canJump == true)
-        {
-            if(Input.GetKeyDown(KeyCode.Space))
-            {
-                jumpCount += 1;
-            }
-        }
-        
-        if(jumpCount >= 2)
-        {
-            canJump = false;
-        }
-        //Debug.Log("Jump Count: " + jumpCount);
-    }
+    
 }

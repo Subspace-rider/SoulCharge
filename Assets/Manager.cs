@@ -12,6 +12,7 @@ public class Manager : MonoBehaviour
     public PlayerState mystate;
     public bool grounded = true;
     #region private variables
+    private Vector3 lastMoveDirection = Vector3.right;
     private float moveSpeed = 8f;
     private float jumpForce = 4f;
     private Rigidbody2D playerRB;
@@ -20,13 +21,22 @@ public class Manager : MonoBehaviour
     private bool canDoubleJump = false;
     private float jumpCount = 0;
     private int floorCount = 0;
+    private int dashCount = 0;
     private SpriteRenderer playerSprite;
     private KeyCode leftKey = KeyCode.A;
     private KeyCode rightKey = KeyCode.D;
+    private KeyCode dashKey = KeyCode.RightShift;
     #endregion
     //public GameObject playerRB;
+    //public static Manager Instance;
+    public float dashForce = 2f;
     public float Charge = 100;
     public TextMeshProUGUI chargeText;
+
+    public void Awake()
+    {
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,7 +82,7 @@ public class Manager : MonoBehaviour
                 playerSprite.color = Color.blue;
                 break;
             case PlayerState.AIRBORNE:
-                //
+                preventDoubleJump();
                 break;
             
                 
@@ -116,6 +126,10 @@ public class Manager : MonoBehaviour
         #region Movement
         Vector3 myInput = Vector3.zero;
 
+        if(myInput != Vector3.zero)
+        {
+            lastMoveDirection = myInput.normalized;
+        }
         if(Input.GetKey(leftKey))
         {
             myInput = myInput + Vector3.left;
@@ -125,19 +139,11 @@ public class Manager : MonoBehaviour
             myInput = myInput + Vector3.right;
         }
 
-        if(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        if(Input.GetKeyDown(dashKey) && mystate == PlayerState.AIRBORNE)
         {
-            if(Charge > 0)
-            {
-                moveSpeed = 12f;
-                Charge--;
-            }
+            Dash();
         }
-        else if(mystate == PlayerState.EXHAUSTED)
-        {
-            moveSpeed = 2f;
-        }
-        else{moveSpeed = 8f;}
+
         playerRB.AddForce(myInput*moveSpeed*Time.fixedDeltaTime);
         #endregion
     }
@@ -170,6 +176,16 @@ public class Manager : MonoBehaviour
             floorCount -= 1;
         }    
     }
+    public void Dash()
+    {
+        playerRB.linearVelocity = Vector3.zero;
+
+        if(Charge >= 10)
+        {
+            Charge -= 10;
+        }
+        playerRB.AddForce(lastMoveDirection * dashForce, ForceMode2D.Impulse);
+    }
     void allowJump()
     {
         if (canJump == true)
@@ -186,6 +202,13 @@ public class Manager : MonoBehaviour
         }
         //Debug.Log("Jump Count: " + jumpCount);
     }
+    void preventDoubleJump()
+    {
+        if(Charge == 0 || Charge < 5)
+        {
+            canDoubleJump = false;
+        }
 
+    }
     
 }

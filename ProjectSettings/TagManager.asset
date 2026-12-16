@@ -9,6 +9,7 @@ TagManager:
   - Floor
   - Charger
   - Goal
+  - PlayerSpawn
   layers:
   - Default
   - TransparentFX
